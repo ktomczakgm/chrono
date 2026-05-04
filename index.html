@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono matériel Courcelles</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="worker-body">
+  <a class="admin-shortcut" href="admin.html" title="Connexion admin" aria-label="Connexion admin">
+    <span>⚙</span>
+  </a>
+
+  <main class="worker-wrap">
+    <section class="worker-card">
+      <header class="worker-title">
+        <h1>Chrono matériel Courcelles</h1>
+      </header>
+
+      <form id="chronoForm" class="form-grid">
+        <div class="field">
+          <label for="atelier">Atelier</label>
+          <select id="atelier" required>
+            <option value="">Sélectionner un atelier</option>
+            <option>Laser</option>
+            <option>Tôlerie</option>
+            <option>Porte Forster</option>
+            <option>Serrurerie</option>
+            <option>Soudure</option>
+            <option>Peinture</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="family">Famille produit</label>
+          <select id="family" required>
+            <option value="">Toutes les familles</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="product">Produit fabriqué</label>
+          <select id="product" required>
+            <option value="">Sélectionner un produit</option>
+          </select>
+        </div>
+
+        <div id="otherBox" class="field hidden">
+          <label for="otherProduct">Produit non référencé</label>
+          <input id="otherProduct" type="text" placeholder="Écrire le produit fabriqué" />
+        </div>
+<div class="timer-card">
+          <div id="timerStatus" class="timer-status">Prêt</div>
+          <div id="timer">00:00:00</div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="startBtn" class="btn btn-start">DÉMARRER</button>
+          <button type="button" id="stopBtn" class="btn btn-stop" disabled>TERMINER</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

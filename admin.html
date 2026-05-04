@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Chrono matériel Courcelles</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <h1>Connexion admin</h1>
+      <p>Chrono matériel Courcelles</p>
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" placeholder="Mot de passe admin" />
+      <button id="loginBtn" class="btn btn-primary">Se connecter</button>
+      <p id="loginError" class="error"></p>
+    </div>
+  </section>
+
+  <main id="dashboard" class="dashboard hidden">
+    <header class="dash-header">
+      <div>
+        <p class="dash-kicker">Chrono matériel Courcelles</p>
+        <h1>Suivi des temps atelier</h1>
+      </div>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Menu admin">☰</button>
+
+      <div id="adminActions" class="dash-actions">
+        <button id="exportBtn" class="btn btn-light">Exporter CSV</button>
+        <button id="resetBtn" class="btn btn-danger-outline">Vider les données</button>
+        <button id="logoutBtn" class="btn btn-dark">Déconnexion</button>
+      </div>
+    </header>
+
+    <section class="filters">
+      <div class="field">
+        <label for="filterAtelier">Atelier</label>
+        <select id="filterAtelier">
+          <option value="">Tous</option>
+          <option>Laser</option>
+          <option>Tôlerie</option>
+          <option>Porte Forster</option>
+          <option>Serrurerie</option>
+          <option>Soudure</option>
+          <option>Peinture</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filterFamily">Famille</label>
+        <select id="filterFamily">
+          <option value="">Toutes</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="searchProduct">Recherche produit</label>
+        <input id="searchProduct" type="text" placeholder="Nom du produit" />
+      </div>
+    </section>
+
+    <section class="kpis">
+      <article class="kpi">
+        <span>Chronos</span>
+        <strong id="kpiTotal">0</strong>
+      </article>
+      <article class="kpi">
+        <span>Ateliers</span>
+        <strong id="kpiAteliers">0</strong>
+      </article>
+      <article class="kpi">
+        <span>Produits</span>
+        <strong id="kpiProducts">0</strong>
+      </article>
+      <article class="kpi">
+        <span>Temps moyen</span>
+        <strong id="kpiAverage">0 min</strong>
+      </article>
+    </section>
+
+    <section class="panels">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Moyenne par atelier</h2>
+          <span id="atelierStatCount">0</span>
+        </div>
+        <div id="atelierStats" class="stat-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Produits pointés</h2>
+          <span id="productStatCount">0</span>
+        </div>
+        <div id="productStats" class="stat-list"></div>
+      </article>
+    </section>
+
+    <section class="panel panel-full">
+      <div class="panel-head">
+        <h2>Historique</h2>
+        <span id="historyCount">0 ligne</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Atelier</th>
+              <th>Famille</th>
+              <th>Produit</th>
+              <th>Temps prévu</th>
+              <th>Début</th>
+              <th>Fin</th>
+              <th>Temps réel</th>
+              <th>Écart</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="products.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
